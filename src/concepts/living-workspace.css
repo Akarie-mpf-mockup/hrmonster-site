@@ -1,0 +1,108 @@
+/* 棒グラフではなく、応募者・ロボの仕事・学習内容を同一画面で見せる。 */
+.living-workspace {
+  display: grid;
+  grid-template-columns: 1.35fr .65fr;
+  gap: 10px;
+  margin: 16px 20px 4px;
+}
+
+.candidate-context,
+.recruiting-memory {
+  border: 1px solid #dce5ef;
+  border-radius: 11px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.candidate-head {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border-bottom: 1px solid #e8edf3;
+}
+
+.candidate-head > i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: #fff;
+  background: #1e3152;
+  border-radius: 9px;
+  font-size: 10px;
+  font-style: normal;
+}
+
+.candidate-head strong,
+.candidate-head small {
+  display: block;
+}
+
+.candidate-head strong { font-size: 10px; }
+.candidate-head small { margin-top: 3px; color: #8b96a7; font-size: 7px; }
+.candidate-head > span { padding: 5px 7px; color: #087c51; background: #e4f8ed; border-radius: 99px; font-size: 7px; font-weight: 800; }
+
+.work-timeline { padding: 7px 12px 10px; }
+.work-timeline > div {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px 75px 1fr;
+  align-items: center;
+  min-height: 31px;
+  padding-left: 13px;
+  color: #7d899a;
+  font-size: 7px;
+}
+.work-timeline > div::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c7d0dc;
+}
+.work-timeline > div::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 19px;
+  bottom: -12px;
+  width: 1px;
+  background: #dfe5ed;
+}
+.work-timeline > div:last-child::after { display: none; }
+.work-timeline b { color: #9aa5b5; font: 700 7px monospace; }
+.work-timeline span { color: #26364e; font-weight: 800; }
+.work-timeline em { font-style: normal; }
+.work-timeline .is-done::before { background: #33c98a; box-shadow: 0 0 8px #33c98a; }
+.work-timeline .is-working { color: #137c9c; background: #ebfaff; border-radius: 6px; }
+.work-timeline .is-working::before { background: #40d7ff; box-shadow: 0 0 12px #40d7ff; animation: workspace-pulse 1.4s ease-in-out infinite; }
+
+.recruiting-memory {
+  position: relative;
+  padding: 11px;
+  color: #fff;
+  background: linear-gradient(145deg, #12223c, #081426);
+}
+.recruiting-memory > span { color: #4edcff; font-size: 6px; font-weight: 900; letter-spacing: .15em; }
+.recruiting-memory img { display: block; width: 72px; height: 72px; margin: 9px auto; object-fit: cover; border-radius: 13px; box-shadow: 0 0 24px #42d9ff3d; }
+.recruiting-memory small,
+.recruiting-memory strong,
+.recruiting-memory em { display: block; }
+.recruiting-memory small { color: #75859b; font-size: 6px; }
+.recruiting-memory strong { margin-top: 5px; font-size: 10px; line-height: 1.45; }
+.recruiting-memory em { margin-top: 9px; color: #52dcff; font-size: 6px; font-style: normal; }
+
+@keyframes workspace-pulse {
+  50% { transform: scale(1.5); opacity: .55; }
+}
+
+@media (max-width: 800px) {
+  .living-workspace { grid-template-columns: 1fr; margin: 12px; }
+  .recruiting-memory { display: grid; grid-template-columns: 60px 1fr; column-gap: 10px; }
+  .recruiting-memory > span { grid-column: 1 / -1; }
+  .recruiting-memory img { grid-row: 2 / 5; width: 55px; height: 55px; }
+}

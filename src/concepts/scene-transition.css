@@ -1,0 +1,132 @@
+/* 1画面1シーン。スクロールを「移動」ではなく「場面転換」にする。
+   同じ情報量でも、同時に置けば散り、順番に出せば効く（課題2・課題3・課題5への対処）。
+   仕様: docs/working_ats/2026-08/lp_character_evolution_asset_spec.md §2.5 / §5 (10)
+   concept-lab.css より後に読み込むこと。 */
+
+.journey-scene {
+  min-height: max(720px, 82svh);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+/* 見ていないシーンは後ろへ退く。1画面に出る要素数がこれで減る。 */
+.growth-journey.has-scene-control .journey-scene:not(.is-active) {
+  opacity: 0.26;
+  transform: scale(0.985);
+}
+
+.journey-scene.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+/* コピーは順番に立ち上げる。切り替わること自体を躍動感にする。 */
+.journey-scene .journey-copy > *,
+.journey-scene .journey-index > * {
+  transition:
+    opacity 0.42s ease,
+    transform 0.42s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+.growth-journey.has-scene-control .journey-scene:not(.is-active) .journey-copy > *,
+.growth-journey.has-scene-control .journey-scene:not(.is-active) .journey-index > * {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+.journey-scene.is-active .journey-copy > *,
+.journey-scene.is-active .journey-index > * {
+  opacity: 1;
+  transform: none;
+}
+
+.journey-scene.is-active .journey-copy > *:nth-child(1) {
+  transition-delay: 0s;
+}
+.journey-scene.is-active .journey-copy > *:nth-child(2) {
+  transition-delay: 0.08s;
+}
+.journey-scene.is-active .journey-copy > *:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+/* デスクトップでは左の説明を読み終えてから、右の仕事画面を見せる。 */
+@media (min-width: 801px) {
+  .growth-journey.has-scene-control .journey-scene:not(.is-active) .journey-screen {
+    opacity: 0;
+  }
+
+  .journey-scene.is-active .journey-screen {
+    transition-delay: 0.8s;
+  }
+
+  .growth-journey.has-scene-control .journey-scene:focus-within .journey-screen {
+    opacity: 1;
+    transition-delay: 0s;
+  }
+}
+
+/* 背景の光は主役の後ろで場面に合わせて動く。形は持たせない。 */
+.growth-light-layer[data-scene] {
+  will-change: background;
+}
+
+@media (max-width: 800px) {
+  .journey-scene { min-height: auto; }
+  /* 画面が狭いと1シーンが縦に伸びるため、退き量を弱めて可読性を保つ。 */
+  .growth-journey.has-scene-control .journey-scene:not(.is-active) {
+    opacity: 0.5;
+    transform: none;
+  }
+  .growth-journey.has-scene-control .journey-scene:not(.is-active) .journey-copy > *,
+  .growth-journey.has-scene-control .journey-scene:not(.is-active) .journey-index > * {
+    opacity: 0.6;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-scene,
+  .journey-scene .journey-copy > *,
+  .journey-scene .journey-index > * {
+    transition: none !important;
+    transform: none !important;
+  }
+  .growth-journey.has-scene-control .journey-scene:not(.is-active) {
+    opacity: 0.75;
+  }
+  .growth-journey.has-scene-control .journey-scene:not(.is-active) .journey-copy > *,
+  .growth-journey.has-scene-control .journey-scene:not(.is-active) .journey-index > * {
+    opacity: 1;
+  }
+  .growth-journey.has-scene-control .journey-scene:not(.is-active) .journey-screen {
+    opacity: 1;
+  }
+}
+
+/* フォーカスが非アクティブシーンに入った時は退きを解除する。
+   実質不可視の要素にフォーカスが乗る状態を作らない（WCAG 2.4.7 / 2.4.11）。 */
+.growth-journey.has-scene-control .journey-scene:focus-within,
+.growth-journey.has-scene-control .journey-scene:focus-within .journey-copy > *,
+.growth-journey.has-scene-control .journey-scene:focus-within .journey-index > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* 左の説明、右の仕事画面に続けて、スキル画像を右側から表示する。 */
+.journey-scene.is-active .skill-art-arrival { animation-delay: 1.1s; }
+@keyframes skill-card-dedicated-lane {
+  0% { opacity: 0; transform: translate(230px,-210px) scale(1.65) rotate(18deg); filter: blur(9px); }
+  28% { opacity: 1; transform: translate(-50%,-50%) scale(1.02); filter: none; }
+  62% { opacity: 1; transform: translate(-50%,-50%) scale(.92); }
+  82% { opacity: 1; transform: translate(-50%,-50%) scale(.48); }
+  100% { opacity: 0; transform: translate(-360px,-10px) scale(.15); }
+}
+@keyframes skill-card-dedicated-lane-mobile {
+  0% { opacity: 0; transform: translate(120px,-150px) scale(1.45) rotate(14deg); filter: blur(7px); }
+  30% { opacity: 1; transform: translate(-50%,-50%) scale(1.02); filter: none; }
+  66% { opacity: 1; transform: translate(-50%,-50%) scale(.94); }
+  88% { opacity: 1; transform: translate(-50%,-50%) scale(.5); }
+  100% { opacity: 0; transform: translate(-210px,35px) scale(.2); }
+}

@@ -1,0 +1,79 @@
+/* 背景は「光と余白」だけ。形を持たせず、主役（キャラクター）を照らす役に徹する。
+   仕様: docs/working_ats/2026-08/lp_character_evolution_asset_spec.md §2 / §2.5
+   concept-lab.css より後に読み込むこと（.growth-canvas の既存宣言を上書きするため）。*/
+
+.growth-light-layer {
+  overflow: hidden;
+  background:
+    radial-gradient(130% 95% at var(--glow-x, 50%) var(--glow-y, 38%), #0e1d30 0, #070b15 48%, #04060c 100%);
+  transition: background 1.4s ease;
+}
+
+.growth-light {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(70px);
+  transition:
+    left 1.5s cubic-bezier(0.22, 0.8, 0.24, 1),
+    top 1.5s cubic-bezier(0.22, 0.8, 0.24, 1),
+    background-color 1.5s ease,
+    opacity 1.5s ease;
+}
+
+.growth-light.is-key {
+  left: var(--glow-x, 50%);
+  top: var(--glow-y, 38%);
+  width: 52vmax;
+  height: 52vmax;
+  margin: -26vmax 0 0 -26vmax;
+  background-color: var(--glow-key, #49cfff);
+  opacity: 0.26;
+  animation: growth-breathe 11s ease-in-out infinite;
+}
+
+/* x と y を入れ替えて使うのは意図的。主光の対角側にフィル光を置き、
+   シーンごとに主光と逆方向へ動かすため（SCENE_LIGHTS を触る時は注意）。 */
+.growth-light.is-fill {
+  left: var(--glow-y, 38%);
+  top: var(--glow-x, 50%);
+  width: 34vmax;
+  height: 34vmax;
+  margin: -17vmax 0 0 -17vmax;
+  background-color: var(--glow-fill, #1b6ea8);
+  opacity: 0.2;
+  animation: growth-breathe 15s ease-in-out infinite reverse;
+}
+
+/* 地平線。上下の余白を締めて、光が浮いているように見せる。 */
+.growth-light.is-horizon {
+  left: 50%;
+  bottom: -32vmax;
+  width: 150vmax;
+  height: 64vmax;
+  margin-left: -75vmax;
+  border-radius: 50% 50% 0 0;
+  background-color: var(--glow-key, #49cfff);
+  opacity: 0.08;
+  filter: blur(90px);
+}
+
+@keyframes growth-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.09);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .growth-light {
+    animation: none !important;
+    transition: none !important;
+  }
+  .growth-light-layer {
+    transition: none !important;
+  }
+}

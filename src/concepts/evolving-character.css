@@ -1,0 +1,188 @@
+/* 進化するキャラクター。主役はここ一つに絞り、背景は光だけにしてある。
+   仕様: docs/working_ats/2026-08/lp_character_evolution_asset_spec.md §3 / §4.4 */
+
+.evolving-character {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.evolving-character > img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  /* 影は実装側で作る（発注対象外） */
+  filter: drop-shadow(0 26px 34px rgba(3, 8, 18, 0.55));
+  transition: transform 0.55s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+/* ヒーローの主役。既存 .skill-world>img が直下セレクタのため、
+   ラッパ挿入で外れた分をここで引き継ぐ。 */
+.skill-world > .evolving-character {
+  position: absolute;
+  z-index: 3;
+  left: 82%;
+  top: 80%;
+  width: 390px;
+  transform: translate(-50%, -50%);
+}
+
+.hero-evolution-trigger { position: absolute; z-index: 3; inset: 0; width: 100%; padding: 0; color: inherit; background: transparent; border: 0; cursor: pointer; }
+.hero-evolution-trigger > .evolving-character { --hero-anchor-x: 0%; --hero-anchor-y: 0%; position: absolute; left: 82%; top: 80%; width: 390px; transform: translate(calc(-50% - 1px), calc(-50% + 43px)); }
+/* 1254pxの透明キャンバス内で、初期画像の知覚中心 (634.33, 650.25) に全poseを揃える。
+   ラッパのX/Yは動かさず、素材ごとの透明余白差だけを画像内部で相殺する。 */
+.hero-evolution-trigger > .evolving-character[data-stage="1"][data-pose="idle-b"] { --hero-anchor-x: -0.06%; --hero-anchor-y: -1.88%; }
+.hero-evolution-trigger > .evolving-character[data-stage="1"][data-pose="react"] { --hero-anchor-x: -0.76%; --hero-anchor-y: -1.02%; }
+.hero-evolution-trigger > .evolving-character[data-stage="2"][data-pose="idle-a"] { --hero-anchor-x: -0.78%; --hero-anchor-y: -1.70%; }
+.hero-evolution-trigger > .evolving-character[data-stage="2"][data-pose="idle-b"] { --hero-anchor-x: -0.54%; --hero-anchor-y: -1.40%; }
+.hero-evolution-trigger > .evolving-character[data-stage="2"][data-pose="react"] { --hero-anchor-x: -0.35%; --hero-anchor-y: -2.88%; }
+.hero-evolution-trigger > .evolving-character[data-stage="3"][data-pose="idle-a"] { --hero-anchor-x: -0.29%; --hero-anchor-y: 0.77%; }
+.hero-evolution-trigger > .evolving-character[data-stage="3"][data-pose="idle-b"] { --hero-anchor-x: -0.27%; --hero-anchor-y: -0.02%; }
+.hero-evolution-trigger > .evolving-character[data-stage="3"][data-pose="react"] { --hero-anchor-x: -0.14%; --hero-anchor-y: -0.61%; }
+.hero-evolution-trigger > .evolving-character[data-stage="4"][data-pose="idle-a"] { --hero-anchor-x: -1.23%; --hero-anchor-y: 0.68%; }
+.hero-evolution-trigger > .evolving-character[data-stage="4"][data-pose="idle-b"] { --hero-anchor-x: -1.17%; --hero-anchor-y: 0.72%; }
+.hero-evolution-trigger > .evolving-character[data-stage="4"][data-pose="react"] { --hero-anchor-x: -0.44%; --hero-anchor-y: 0.58%; }
+.skill-world > .hero-evolution-trigger > .evolving-character > img { max-width: none; width: 100%; animation: none !important; transition: none; transform: translate(calc(-50% + var(--hero-anchor-x)), calc(-50% + var(--hero-anchor-y))); transform-origin: 50.58% 51.85%; mix-blend-mode: screen; filter: saturate(1.2) drop-shadow(0 0 55px rgba(91, 220, 255, 0.4)); }
+.hero-evolution-hint { position: absolute; right: 3%; bottom: 7%; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 9px 12px; color: #a8dff0; background: #07101cc7; border: 1px solid #5bdfff45; border-radius: 99px; box-shadow: 0 10px 30px #0006; backdrop-filter: blur(10px); transition: border-color .2s ease, transform .2s ease; }
+.hero-evolution-hint b { font: 800 8px monospace; letter-spacing: .16em; }
+.hero-evolution-hint i { display: flex; gap: 4px; }
+.hero-evolution-hint em { width: 5px; height: 5px; background: #ffffff2b; border-radius: 50%; }
+.hero-evolution-hint em.is-active { background: #5bdfff; box-shadow: 0 0 8px #5bdfff; }
+.hero-evolution-trigger:hover .hero-evolution-hint,
+.hero-evolution-trigger:focus-visible .hero-evolution-hint { border-color: #5bdfff; transform: translateY(-2px); }
+.hero-evolution-trigger:focus-visible { outline: 2px solid #5bdfff; outline-offset: 4px; }
+.hero-unknown-form { position: absolute; left: 82%; top: 80%; z-index: 3; width: 390px; transform: translate(calc(-50% - 1px), calc(-50% + 43px)); }
+.skill-world > .hero-evolution-trigger > .hero-unknown-form > img { display: block; width: 100%; transform: translate(-50%, -50%); filter: drop-shadow(0 0 32px #ff4f9290); animation: hero-unknown-pulse 2.8s ease-in-out infinite !important; }
+.hero-unknown-form b { position: absolute; left: 50%; bottom: 7%; color: #ff9fc3; font: 900 10px monospace; letter-spacing: .24em; text-shadow: 0 0 18px #ff4f92; transform: translateX(-50%); }
+@keyframes hero-unknown-pulse { 50% { opacity: .72; filter: drop-shadow(0 0 52px #5bdfffaa); } }
+.hero-contained-form { position: absolute; left: 82%; top: 80%; z-index: 3; width: 390px; transform: translate(calc(-50% - 1px), calc(-50% + 43px)); transform-origin: 50% 50%; }
+.hero-contained-form img { display: block; width: 100%; animation: none !important; transform: translate(-50%, -50%); filter: drop-shadow(0 0 34px #5bdfff88); }
+.hero-contained-form.is-shaking { animation: hero-contained-rattle .38s linear both; }
+@keyframes hero-contained-rattle {
+  0%, 100% { transform: translate(calc(-50% - 1px), calc(-50% + 43px)) rotate(0); }
+  18% { transform: translate(calc(-50% - 7px), calc(-50% + 41px)) rotate(-1deg); }
+  36% { transform: translate(calc(-50% + 5px), calc(-50% + 45px)) rotate(1deg); }
+  54% { transform: translate(calc(-50% - 5px), calc(-50% + 44px)) rotate(-.7deg); }
+  72% { transform: translate(calc(-50% + 3px), calc(-50% + 42px)) rotate(.6deg); }
+}
+
+.skill-world > .evolving-character > img {
+  max-width: none;
+  width: 100%;
+  mix-blend-mode: screen;
+  filter: saturate(1.2) drop-shadow(0 0 55px rgba(91, 220, 255, 0.4));
+}
+
+/* 待機中だけ既存の浮遊アニメーションを使う。反応中は下の character-react が主役。 */
+.skill-world > .evolving-character:not(.is-reacting) > img {
+  animation: skill-monster 5s ease-in-out infinite;
+}
+
+/* 段階が上がった瞬間だけ大きく動く。躍動感の核。 */
+.evolving-character.is-reacting > img {
+  animation: character-react 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes character-react {
+  0% {
+    transform: scale(1);
+  }
+  22% {
+    transform: scale(1.13);
+  }
+  46% {
+    transform: scale(0.99);
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 段階が上がるごとに、主役の存在感そのものを大きくする。 */
+.evolving-character[data-stage='2'] > img {
+  transform: scale(1.06);
+}
+.evolving-character[data-stage='3'] > img {
+  transform: scale(1.13);
+}
+.evolving-character[data-stage='4'] > img {
+  transform: scale(1.2);
+}
+
+/* まだ見ぬ次の姿。輪郭だけを主役の背後に置き、「この先がある」ことを示す。
+   セレクタに img を含めるのは特異度のため。既存の
+   .concept-skills .hero-stage img (0,2,1) / .monster-upgrade-core img (0,1,1) が
+   animation と mix-blend-mode を上書きしてくるので、同等以上にして
+   読み込み順（concept-lab.css より後）で勝たせる。
+   なお .monster-upgrade-core img の width:155px!important は打ち消さない。
+   主役と同じ比率で縮むため、輪郭が主役より一段大きいという関係は保たれる。 */
+.evolving-character > img.evolving-character-next {
+  mix-blend-mode: normal;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 1;
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  transform: translateX(-50%) scale(1.16);
+  opacity: 0.16;
+  animation: character-next-pulse 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes character-next-pulse {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.22;
+  }
+}
+
+.evolving-character-level {
+  position: relative;
+  z-index: 3;
+  margin-top: 10px;
+  color: #fff;
+  font: 800 15px Inter, 'Noto Sans JP', sans-serif;
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 22px rgba(73, 207, 255, 0.55);
+}
+
+@media (max-width: 900px) {
+  .evolving-character > img {
+    max-width: 240px;
+  }
+  .evolving-character > img.evolving-character-next {
+    max-width: 275px;
+  }
+  .skill-world > .evolving-character {
+    left: 66%;
+    top: 74%;
+    width: 300px;
+  }
+  .hero-evolution-trigger > .evolving-character { left: calc(50% + 151px); top: 74%; width: 300px; }
+  .hero-unknown-form { left: calc(50% + 151px); top: 74%; width: 300px; }
+  .hero-contained-form { left: calc(50% + 151px); top: 74%; width: 300px; }
+  .hero-evolution-hint { right: 2%; bottom: 4%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evolving-character > img,
+  .evolving-character > img.evolving-character-next {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hero-unknown-form img { animation: none; }
+  .hero-contained-form.is-shaking { animation: none; }
+}

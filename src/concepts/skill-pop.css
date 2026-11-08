@@ -1,0 +1,103 @@
+/* カードが着地して静止した後に、獲得バッジだけをポップさせる。 */
+.skill-art-arrival > span {
+  opacity: 0;
+  transform: scale(.15) rotate(-14deg);
+}
+
+.journey-scene.is-active .skill-art-arrival > span {
+  animation: plus-one-skill-pop .58s .92s cubic-bezier(.18, 1.65, .35, 1) both;
+}
+
+.skill-art-arrival > .skill-level-up {
+  right: -24px;
+  top: -25px;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 5px;
+  min-width: 86px;
+  padding: 6px 9px;
+  color: #07111b;
+  background: linear-gradient(135deg, #fff6a0 0%, #ffd84c 38%, #67eaff 72%, #fff 100%);
+  border: 2px solid #fff;
+  border-radius: 15px;
+  box-shadow: 0 0 0 2px #42dfff55, 0 9px 25px #001a33aa;
+  transform-origin: 50% 80%;
+}
+
+.skill-level-up b {
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: -.08em;
+  text-shadow: 0 1px #fff;
+}
+
+.skill-level-up em {
+  font-size: 7px;
+  font-weight: 1000;
+  font-style: normal;
+  letter-spacing: .08em;
+}
+
+.skill-level-up i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: #fff;
+  font-size: 12px;
+  font-style: normal;
+  opacity: 0;
+}
+
+.journey-scene.is-active .skill-level-up::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 2px solid #ffe85d;
+  border-radius: 20px;
+  animation: level-up-ring .72s 1.02s ease-out both;
+}
+
+.journey-scene.is-active .skill-level-up::after {
+  content: '✦  ✧  ✦  ✧';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 135px;
+  color: #fff48a;
+  font-size: 13px;
+  letter-spacing: 14px;
+  text-shadow: 0 0 9px #56ddff;
+  animation: level-up-sparks .82s 1.02s ease-out both;
+}
+
+@keyframes level-up-ring {
+  0% { opacity: 1; transform: scale(.45); }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+
+@keyframes level-up-sparks {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(0); }
+  32% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -95px) scale(1.35) rotate(18deg); }
+}
+
+@keyframes plus-one-skill-pop {
+  0% {
+    opacity: 0;
+    transform: scale(.15) rotate(-14deg);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.25) rotate(4deg);
+    box-shadow: 0 0 42px #55ddff, 0 0 0 8px #55ddff1f;
+  }
+  78% {
+    transform: scale(.92) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+    box-shadow: 0 0 22px #55ddff;
+  }
+}

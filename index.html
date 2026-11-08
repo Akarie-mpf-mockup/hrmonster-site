@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071413" />
+    <meta
+      name="description"
+      content="応募が届いた瞬間から、連絡、情報回収、面接調整、リマインドまで。HRモンスターは採用業務を自ら進める、はたらくATSです。"
+    />
+    <meta property="og:title" content="はたらくATS｜HRモンスター" />
+    <meta
+      property="og:description"
+      content="ATSは、管理するものから、はたらくものへ。HRモンスターの採用自動化を体験してください。"
+    />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://hr-monster.io/" />
+    <meta property="og:url" content="https://hr-monster.io/" />
+    <title>はたらくATS｜HRモンスター</title>
+    <style>
+      :root { color-scheme: dark; background: #050812; overflow-y: scroll; scrollbar-gutter: stable; }
+      body { margin: 0; background: #050812; }
+      .hrm-boot { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; overflow: hidden; color: #eef8ff; background: radial-gradient(circle at 50% 48%, #123960 0, #080b17 34%, #04060c 72%); font-family: system-ui, sans-serif; opacity: 1; visibility: visible; transition: opacity .32s ease, visibility 0s linear .32s; }
+      .hrm-boot.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+      .hrm-boot::before { content: ""; position: absolute; width: min(56vw, 680px); aspect-ratio: 1; border: 1px solid #5bdfff1f; border-radius: 50%; box-shadow: 0 0 100px #5bdfff12, inset 0 0 90px #8c5cff0d; animation: hrm-boot-breathe 2.8s ease-in-out infinite; }
+      .hrm-boot__content { position: relative; display: grid; justify-items: center; width: min(78vw, 420px); }
+      .hrm-boot__hatch { position: relative; width: min(58vw, 240px); aspect-ratio: 1; transform-origin: 50% 72%; }
+      .hrm-boot__hatch::after { content: ""; position: absolute; z-index: 2; inset: 8%; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(circle, #fff 0 12%, #fff7b9 25%, #ff5fa8aa 52%, transparent 72%); filter: blur(5px); transform: scale(.35); }
+      .hrm-boot.is-hatching .hrm-boot__hatch { animation: hrm-hatch-motion 1.01s cubic-bezier(.22,.7,.25,1) both; }
+      .hrm-boot.is-hatching .hrm-boot__hatch::after { animation: hrm-hatch-flash 1.01s ease-out both; }
+      .hrm-boot__frame { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; opacity: 0; filter: drop-shadow(0 0 24px #ff4f9250) drop-shadow(0 0 38px #5bdfff24); transition: opacity .09s ease-out; }
+      .hrm-boot__frame.is-active { opacity: 1; }
+      .hrm-boot__frame.is-entering,
+      .hrm-boot__frame.is-retiring { opacity: 0; transition: none; }
+      .hrm-boot__frame.is-entering { opacity: 1; }
+      .hrm-boot__shell { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; }
+      .hrm-boot.is-hatching .hrm-boot__shell { opacity: 1; }
+      .hrm-boot__shell--top { clip-path: polygon(0 0,100% 0,100% 48%,82% 45%,65% 53%,48% 46%,30% 52%,12% 45%,0 50%); transform-origin: 54% 48%; }
+      .hrm-boot__shell--bottom { clip-path: polygon(0 50%,12% 45%,30% 52%,48% 46%,65% 53%,82% 45%,100% 48%,100% 100%,0 100%); transform-origin: 48% 52%; }
+      .hrm-boot.is-hatching .hrm-boot__shell--top { animation: hrm-shell-open-top 1.01s cubic-bezier(.2,.7,.2,1) both; }
+      .hrm-boot.is-hatching .hrm-boot__shell--bottom { animation: hrm-shell-open-bottom 1.01s cubic-bezier(.2,.7,.2,1) both; }
+      .hrm-boot strong { position: relative; margin-top: 6px; font-size: clamp(18px, 3vw, 25px); letter-spacing: .16em; }
+      .hrm-boot p { margin: 11px 0 0; color: #6e7e94; font-size: 10px; font-weight: 700; letter-spacing: .2em; }
+      .hrm-boot__line { width: 100%; height: 1px; margin-top: 34px; overflow: hidden; background: #ffffff12; }
+      .hrm-boot__line::after { content: ""; display: block; width: 42%; height: 100%; background: linear-gradient(90deg, transparent, #5bdfff, #ff4f92, transparent); animation: hrm-boot-line 1.5s ease-in-out infinite; }
+      @keyframes hrm-boot-line { from { transform: translateX(-110%); } to { transform: translateX(340%); } }
+      @keyframes hrm-boot-breathe { 50% { opacity: .55; transform: scale(.96); } }
+      @keyframes hrm-hatch-motion { 0%, 12% { transform: translateY(0) rotate(0) scale(1); } 22% { transform: translateY(1px) rotate(-2deg) scale(1.01,.985); } 32% { transform: translateY(0) rotate(2.4deg) scale(.99,1.015); } 41% { transform: translateY(2px) rotate(-1deg) scale(1.025,.965); } 55% { transform: translateY(-2px) rotate(0) scale(.985,1.025); } 66% { transform: translateY(-10px) scale(.96,1.04); } 79% { transform: translateY(3px) scale(1.035,.965); } 91%, 100% { transform: translateY(0) scale(1); } }
+      @keyframes hrm-hatch-flash { 0%, 50% { opacity: 0; transform: scale(.35); } 59% { opacity: .98; transform: scale(1.12); } 70% { opacity: .32; transform: scale(1.45); } 82%, 100% { opacity: 0; transform: scale(1.65); } }
+      @keyframes hrm-shell-open-top { 0%, 38% { opacity: 1; transform: translate(0) rotate(0); } 48% { opacity: .9; transform: translate(-7px,-15px) rotate(-7deg); } 55%, 100% { opacity: 0; transform: translate(-13px,-24px) rotate(-11deg); } }
+      @keyframes hrm-shell-open-bottom { 0%, 38% { opacity: 1; transform: translate(0) rotate(0); } 48% { opacity: .86; transform: translate(4px,8px) rotate(3deg); } 55%, 100% { opacity: 0; transform: translate(7px,13px) rotate(5deg); } }
+      @media (prefers-reduced-motion: reduce) { .hrm-boot::before, .hrm-boot__hatch, .hrm-boot__shell, .hrm-boot__line::after { animation: none !important; } .hrm-boot__frame, .hrm-boot__frame.is-active, .hrm-boot__shell { opacity: 0; transition: none; } .hrm-boot__frame--12 { opacity: 1; } .hrm-boot__line::after { width: 100%; } }
+    </style>
+    <noscript>
+      <style>
+        .hrm-boot { display: none; }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <div class="hrm-boot" role="status" aria-live="polite" aria-label="HRモンスターを読み込んでいます">
+      <div class="hrm-boot__content">
+        <div class="hrm-boot__hatch" aria-hidden="true">
+          <img class="hrm-boot__frame hrm-boot__frame--1 is-active" src="%BASE_URL%hatch-01-egg.webp" alt="" />
+          <img class="hrm-boot__frame hrm-boot__frame--12" src="%BASE_URL%hatch-12-landed.webp" alt="" />
+          <img class="hrm-boot__shell hrm-boot__shell--top" src="%BASE_URL%hatch-01-egg.webp" alt="" />
+          <img class="hrm-boot__shell hrm-boot__shell--bottom" src="%BASE_URL%hatch-01-egg.webp" alt="" />
+        </div>
+        <strong>HR MONSTER</strong>
+        <p>採用を起動しています</p>
+        <span class="hrm-boot__line" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div id="root"></div>
+    <noscript>
+      <main style="max-width: 640px; margin: 0 auto; padding: 48px 24px; color: #eef8ff; font-family: system-ui, sans-serif; line-height: 1.8;">
+        <h1>はたらくATS｜HRモンスター</h1>
+        <p>応募が届いた瞬間から、連絡、情報回収、面接調整、リマインドまで。HRモンスターは採用業務を自ら進める、はたらくATSです。</p>
+        <p><a href="/create_client" style="color: #5bdfff;">無料で始める</a></p>
+        <p style="color: #6e7e94; font-size: 14px;">このページのすべての機能を利用するには、JavaScriptを有効にしてください。</p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
